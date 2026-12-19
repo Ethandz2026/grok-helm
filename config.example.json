@@ -1,0 +1,88 @@
+{
+  "bot_token": "YOUR_TELEGRAM_BOT_TOKEN_HERE",
+  "pairing_code": "CHANGE_ME_PAIRING_CODE",
+  "unlock_code": "CHANGE_ME_UNLOCK_CODE",
+  "inactivity_lock_sec": 0,
+  "default_backend": "grok",
+  "default_lang": "zh",
+  "default_workdir": null,
+  "lock_port": 51968,
+  "poll_timeout_sec": 25,
+  "heartbeat_interval_sec": 30,
+  "chunk_size": 3800,
+  "proxy_url": null,
+  "state_path": "state.json",
+  "log_path": "bridge.log",
+  "heartbeat_path": ".heartbeat",
+  "inbox_dir": "inbox",
+  "max_attachment_bytes": 20971520,
+  "voice": {
+    "mode": "auto",
+    "api_url": "https://api.openai.com/v1/audio/transcriptions",
+    "api_key": "",
+    "model": "whisper-1",
+    "local_model": "base"
+  },
+  "bus": {
+    "chain_max_rounds": 2,
+    "chain_max_budget_usd": 1.0
+  },
+  "backends": {
+    "grok": {
+      "enabled": true,
+      "command": "grok",
+      "timeout_sec": 300,
+      "max_turns": 5,
+      "always_approve": true,
+      "stream": true,
+      "model": null,
+      "effort": null,
+      "mode": null,
+      "workdir": null,
+      "ssh_target": null,
+      "extra_args": [],
+      "command_prefix": []
+    },
+    "claude": {
+      "enabled": true,
+      "command": "claude",
+      "timeout_sec": 600,
+      "stream": true,
+      "model": null,
+      "effort": null,
+      "mode": null,
+      "workdir": null,
+      "ssh_target": null,
+      "extra_args": [],
+      "command_prefix": []
+    },
+    "codex": {
+      "enabled": true,
+      "command": "codex",
+      "timeout_sec": 600,
+      "stream": true,
+      "model": null,
+      "effort": null,
+      "mode": null,
+      "approval_policy": "never",
+      "disable_mcps": [],
+      "workdir": null,
+      "ssh_target": null,
+      "extra_args": [],
+      "command_prefix": []
+    },
+    "antigravity": {
+      "enabled": true,
+      "command": "agy",
+      "timeout_sec": 600,
+      "stream": true,
+      "model": null,
+      "effort": null,
+      "mode": null,
+      "workdir": null,
+      "ssh_target": null,
+      "extra_args": [],
+      "command_prefix": []
+    }
+  }
+}
