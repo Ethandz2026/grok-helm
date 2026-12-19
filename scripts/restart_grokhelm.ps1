@@ -1,6 +1,6 @@
 # GrokHelm local restart script (windowless, exact process match + heartbeat verify)
 param(
-    [string]$BaseDir = "C:\Users\Lenovo\grok-helm",
+    [string]$BaseDir = (Split-Path -Parent $PSScriptRoot),
     [string]$TaskName = "GrokHelm",
     [int]$WaitSeconds = 12
 )

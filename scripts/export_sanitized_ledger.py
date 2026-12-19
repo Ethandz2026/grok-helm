@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export a real, stratified, PII-free multi-agent task ledger for SubQ Savant.
 
-Reads the Acheron SQLite coordination DB strictly read-only, selects a
+Reads the local SQLite coordination DB strictly read-only, selects a
 stratified sample across the entire chronological span, maps codenames to
 anonymized product roles, scrubs paths/IPs/emails/phones/tokens/personal names,
 and runs a strict zero-hit privacy audit before writing `savant_history.txt`.
@@ -18,7 +18,7 @@ import sys
 from typing import Dict, List, Tuple
 
 
-DEFAULT_DB_PATH = os.path.expanduser(r"C:\Users\Administrator\.acheron\bridge.db")
+DEFAULT_DB_PATH = os.environ.get("LEDGER_DB_PATH", os.path.expanduser("~/.bridge/bridge.db"))
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT_PATH = os.path.join(ROOT_DIR, "savant_history.txt")
 

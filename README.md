@@ -97,16 +97,14 @@ In Telegram:
 
 ## Long-Context Cluster Coordinator (`/savant` · SubQ Savant)
 
-Built for **SubQ ContextMax** (`BuiltWithSavant`): while `/ask`, `/fan`, and `/chain` coordinate individual turns, **`/savant`** sends the entire multi-month cluster task ledger (`savant_history.txt`) **plus** live sanitized per-backend turn/token/spend telemetry to **SubQ Savant** (`opencode/subq-savant-1.4-free` via OpenCode CLI) in a **single full-context pass** — zero chunking, zero vector retrieval, zero rolling summarization.
+Built for **SubQ ContextMax** (`#BuiltWithSavant`): while `/ask`, `/fan`, and `/chain` coordinate individual turns, **`/savant`** sends the entire multi-month cluster task ledger (`savant_history.txt`) **plus** live sanitized per-backend turn/token/spend telemetry to **SubQ Savant** (`opencode/subq-savant-1.4-free` via OpenCode CLI) in a **single full-context pass** — zero chunking, zero vector retrieval, zero rolling summarization.
 
-- **Real Sanitized Ledger (No Synthetic Data)**: Generated via `scripts/export_full_ledger.py` (full card bodies; stricter PII/path/secret scrubbing with 0 audit hits; sensitive-topic cards excluded) and backed by live micro-tasks dispatched through all four backends (`grok`, `claude`, `codex`, `antigravity`). The full ledger file itself is gitignored and not published; a sanitized sample format is documented in the exporter.
-  - Dataset: **2,566 chronological full-text entries** (`2026-09-24` to `2026-12-19`), **2,890,307 chars** (`savant_history.txt`, local only). Live Telegram demo on 2026-12-19 sent **2,890,784 chars** in total (ledger plus live telemetry) in one `/savant` pass (358.5s, English report).
+- **Real Sanitized Ledger (No Synthetic Data)**: Exported read-only from the local SQLite coordination DB via `scripts/export_full_ledger.py` (which reuses scrubbing and audit helpers from `scripts/export_sanitized_ledger.py`; sensitive-topic cards excluded, strict PII/path/secret scrubbing with 0 audit hits). The full ledger file is gitignored and never published.
 - **How Savant Runs (`grokhelm/backends/savant.py`)**:
   - Invokes `opencode run --standalone --auto --format json -m opencode/subq-savant-1.4-free -f <ledger_file> <prompt>` with **`stdin=subprocess.DEVNULL`** (mandatory on non-interactive Windows/POSIX runs so HTTP 429 limits surface cleanly instead of hanging), UTF-8 output decoding, explicit `SavantRateLimitError` / `SavantTimeoutError` handling, 20s progress updates, and zero-truncation chunked Telegram delivery.
-- **Verified Live End-to-End Run (2026-12-16)**:
-  - Single-pass input: **2,890,307 chars** (2,566 full-text entries, one pass, no chunking)
-  - Elapsed time: **163.2s** Savant inference
-  - Output verification: **11,242-char** global audit (per-agent status, unfulfilled promises, reversed decisions, duplicated work, main blocker + next dispatch), accurately citing the earliest (`2026-09-24`) and latest (`2026-12-15`) entries.
+- **Live Contest Runs (2026-12-19)**:
+  - **Run 1 (Screenshot post)**: `2.83M` chars (`2,473` chronological full-text entries, single-pass audit) — [X Post](https://x.com/nyxtrekstudio/status/2134167449775862253)
+  - **Run 2 (Primary 71s Video Demo)**: `2,566` chronological full-text entries (`2026-09-24` to `2026-12-19`), **`2,890,784` total chars** (ledger `2,890,307` chars + live telemetry) sent in one `/savant` pass (**`358.5s`**, English UI report) — [X Post](https://x.com/nyxtrekstudio/status/2134184705125716288) · [Metrics Reply](https://x.com/nyxtrekstudio/status/2134186530059018256)
 
 ---
 
@@ -119,11 +117,11 @@ python -m unittest discover -s tests -v
 # Run repository secret scan (must report 0 hits)
 python scripts/scan_secrets.py
 
-# Regenerate sanitized cluster ledger (read-only DB export + strict PII audit)
-python scripts/export_sanitized_ledger.py
+# Regenerate sanitized full cluster ledger (set LEDGER_DB_PATH to your local SQLite DB)
+python scripts/export_full_ledger.py
 
 # Optional: verify live CLIs on your machine (or remote SSH node)
-python tests/verify_live_backends.py --remote-grok user@host
+python tests/verify_live_backends.py --remote-grok user@<tailscale-ip>
 ```
 
 MIT License — see [LICENSE](LICENSE).

@@ -3,7 +3,7 @@ import json, os, re, sqlite3, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from export_sanitized_ledger import sanitize_text, audit_clean, detect_role
 
-DB = os.path.expanduser(r"C:\Users\Lenovo\.acheron\bridge.db")
+DB = os.environ.get("LEDGER_DB_PATH", os.path.expanduser("~/.bridge/bridge.db"))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "savant_history_full.txt")
 

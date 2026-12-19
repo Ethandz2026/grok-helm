@@ -24,15 +24,15 @@
 
 ---
 
----
-
 ## 超长上下文全局统筹（`/savant` · SubQ Savant）
 
 `/savant` 通过 OpenCode CLI（`opencode/subq-savant-1.4-free`）将四后端实时脱敏遥测（轮次、花费、Token）与完整跨月集群任务账本 `savant_history.txt` **一次性整本喂给 SubQ Savant**，不做分块、不做向量检索、不做滚动摘要：
 
-- **真实脱敏账本**：由 [export_sanitized_ledger.py](scripts/export_sanitized_ledger.py) 从真实协作账本按时间分层抽取并彻底脱敏（**524 条**、**105,754 字符**，时间跨度 **`2026-09-24` 至 `2026-12-16`**，含今日四后端真实派单回执，隐私与密钥扫描均 **0 命中**）。
+- **真实脱敏账本**：由 [export_full_ledger.py](scripts/export_full_ledger.py)（复用 [export_sanitized_ledger.py](scripts/export_sanitized_ledger.py) 的脱敏与审计逻辑）从本地 SQLite 协作账本只读导出并严格脱敏（隐私与密钥扫描 **0 命中**，完整账本文件已加入 `.gitignore` 不公开）。
 - **工程防坑实装**：[savant.py](grokhelm/backends/savant.py) 强制关闭 `stdin=subprocess.DEVNULL`（防 `opencode run` 静默挂死与吞掉 429 报错）、统一 UTF-8 解码、区分 `SavantRateLimitError`（429）与 `SavantTimeoutError`（默认 300s），并配合 Telegram 20s 进度刷新与零截断分段送达。
-- **真机端到端实测（2026-12-16）**：单次直读 **106,231 字符**，Savant 耗时 **57.6 秒**（端到端 **60.3 秒**），成功推送 **1,934 字符**统筹报告到 Telegram，并准确引用首条（`2026-09-24`）与末条（`2026-12-16`）真实账本条目。
+- **两次参赛实测记录（2026-12-19）**：
+  - **Run 1（首发截图版）**：单次直读 **2.83M 字符**（`2,473` 条全文本条目）— [X 帖子](https://x.com/nyxtrekstudio/status/2134167449775862253)
+  - **Run 2（主推 71s 视频演示版）**：**2,566 条**全文本条目（`2026-09-24` 至 `2026-12-19`），单次直读总计 **2,890,784 字符**（账本 `2,890,307` 字符 + 实时遥测），耗时 **358.5 秒**，英文 UI 全局审计报告 — [X 主帖](https://x.com/nyxtrekstudio/status/2134184705125716288) · [参数补充回复](https://x.com/nyxtrekstudio/status/2134186530059018256)
 
 ---
 

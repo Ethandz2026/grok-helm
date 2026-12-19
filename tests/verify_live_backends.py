@@ -76,13 +76,13 @@ def verify_two_turns(backend, label: str, read_only: bool = False) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify GrokHelm live backends")
-    parser.add_argument("--remote-grok", default=None, help="SSH target for Grok (e.g. ethan@100.125.35.90)")
+    parser.add_argument("--remote-grok", default=os.environ.get("HERMES_REMOTE_HOST") or None, help="SSH target for Grok (e.g. user@<tailscale-ip>)")
     parser.add_argument("--remote-codex", default=None, help="SSH target for Codex")
     parser.add_argument("--codex-model", default=None, help="Optional model override for Codex")
     parser.add_argument(
         "--codex-disable-mcps",
         default="",
-        help="Comma-separated MCP server names to disable for headless Codex (e.g. node_repl,acheron)",
+        help="Comma-separated MCP server names to disable for headless Codex (e.g. node_repl,custom_mcp)",
     )
     parser.add_argument("--include-agy", action="store_true", help="Also attempt Antigravity agy CLI")
     args = parser.parse_args()
